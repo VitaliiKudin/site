@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Pink Soap – Натуральне мило ручної роботи</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink-light: #ffe5f1;
+      --pink-main: #ff74b7;
+      --pink-dark: #d6428c;
+      --bg-light: #fff7fb;
+      --text-main: #333;
+      --text-muted: #777;
+      --radius: 18px;
+      --shadow-soft: 0 10px 25px rgba(255, 116, 183, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top left, #ffeaf5, #fff7fb 40%, #ffe5f1 80%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 247, 251, 0.9);
+      border-bottom: 1px solid rgba(255, 116, 183, 0.15);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--pink-dark);
+    }
+
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.15rem;
+      cursor: pointer;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink-main), var(--pink-dark));
+      transition: width 0.25s ease;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+      color: white;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(255, 116, 183, 0.35);
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.55rem 1.2rem;
+      border: 1px solid rgba(255, 116, 183, 0.6);
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--pink-dark);
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #ffeef7;
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw + 1rem, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: #c52e7e;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 116, 183, 0.08);
+      border: 1px dashed rgba(255, 116, 183, 0.7);
+      font-size: 0.75rem;
+      color: var(--pink-dark);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .soap-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 18px 45px rgba(204, 99, 160, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .soap-bubbles {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #ffe5f1);
+      opacity: 0.8;
+      filter: blur(1px);
+    }
+
+    .bubble-1 { width: 70px; height: 70px; top: -15px; right: 20px; }
+    .bubble-2 { width: 40px; height: 40px; bottom: 15px; left: -5px; }
+    .bubble-3 { width: 110px; height: 110px; bottom: -40px; right: -10px; opacity: 0.5;}
+
+    .soap-photo {
+      height: 190px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffd1eb, #fff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .soap-photo-inner {
+      width: 140px;
+      height: 80px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ffb6da, #ff74b7);
+      box-shadow: 0 18px 35px rgba(214, 66, 140, 0.5);
+      position: relative;
+    }
+
+    .soap-photo-inner::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .soap-photo-inner::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      top: -20px;
+      right: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), transparent);
+      opacity: 0.7;
+    }
+
+    .soap-meta {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .soap-meta strong {
+      font-size: 1.1rem;
+      color: var(--pink-dark);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 116, 183, 0.08);
+      font-size: 0.75rem;
+      color: var(--pink-dark);
+    }
+
+    /* Section Base */
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+      color: #c52e7e;
+    }
+
+    .section-title p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Products */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 12px 28px rgba(220, 124, 173, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      border: 1px solid rgba(255, 116, 183, 0.12);
+    }
+
+    .product-tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 116, 183, 0.08);
+      color: var(--pink-dark);
+      display: inline-block;
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .product-weight {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .about-list li::before {
+      content: "✿";
+      color: var(--pink-main);
+      margin-right: 0.5rem;
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: 0 10px 24px rgba(214, 66, 140, 0.22);
+      font-size: 0.9rem;
+    }
+
+    /* Order form */
+    .order-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 16px 40px rgba(214, 66, 140, 0.35);
+      border: 1px solid rgba(255, 116, 183, 0.18);
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.6rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.15rem;
+      font-weight: 500;
+      color: #c52e7e;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 116, 183, 0.4);
+      padding: 0.55rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      background: rgba(255, 255, 255, 0.9);
+      transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    textarea {
+      border-radius: 14px;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 2px rgba(255, 116, 183, 0.22);
+      background: #fff;
+    }
+
+    .order-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .order-summary {
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, #ffe5f4, #ffffff);
+      border-radius: 18px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 116, 183, 0.3);
+    }
+
+    .order-summary h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #c52e7e;
+    }
+
+    .order-summary ul {
+      list-style: none;
+      padding-left: 0.1rem;
+    }
+
+    .order-summary li {
+      margin-bottom: 0.2rem;
+    }
+
+    .order-summary li::before {
+      content: "•";
+      color: var(--pink-dark);
+      margin-right: 0.4rem;
+    }
+
+    .order-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    .order-actions {
+      margin-top: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 8px 22px rgba(214, 66, 140, 0.25);
+      font-size: 0.9rem;
+    }
+
+    .contact-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #c52e7e;
+    }
+
+    .contact-line {
+      margin-bottom: 0.25rem;
+    }
+
+    footer {
+      padding: 1.2rem 0 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .about,
+      .order-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .order-wrapper {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-badge">🫧</div>
+        Pink Soap
+      </div>
+      <div class="nav-links">
+        <a href="#products">Товари</a>
+        <a href="#about">Про мило</a>
+        <a href="#order">Замовлення</a>
+        <a href="#contacts">Контакти</a>
+      </div>
+      <button class="btn-primary" onclick="scrollToSection('order')">Замовити</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            🌸 Натуральне мило ручної роботи · Vegan friendly
+          </div>
+          <h1 class="hero-title">Рожеве мило, яке закохує з першого запаху</h1>
+          <p class="hero-subtitle">
+            Ніжні формули, натуральні олії та делікатні аромати. Створено для тих,
+            хто любить догляд із настроєм — для себе чи в подарунок.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="scrollToSection('products')">
+              Переглянути асортимент
+            </button>
+            <button class="btn-secondary" onclick="scrollToSection('order')">
+              Швидке замовлення
+            </button>
+          </div>
+          <div class="hero-note">
+            🫧 Доставка по Україні · Оплата при отриманні · Мінімальне замовлення від 2х шматочків
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="soap-card">
+            <div class="soap-photo">
+              <div class="soap-photo-inner"></div>
+            </div>
+            <div class="soap-meta">
+              <div>
+                <div class="chip">100% ручна робота</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">
+                  Мило “Rose Dream” · рожевий грейпфрут, троянда та мигдальна олія
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <strong>120 грн</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">100 г · limited</div>
+              </div>
+            </div>
+
+            <div class="soap-bubbles bubble-1"></div>
+            <div class="soap-bubbles bubble-2"></div>
+            <div class="soap-bubbles bubble-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products">
+    <div class="container">
+      <div class="section-title">
+        <h2>Наші рожеві хіти</h2>
+        <p>Оберіть улюблений аромат — можна змішувати різні варіанти в одному замовленні.</p>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card" data-product="Rose Dream">
+          <span class="product-tag">Топ продажів</span>
+          <h3 class="product-name">Rose Dream</h3>
+          <p class="product-desc">
+            Ніжний аромат троянди з легкою цитрусовою нотою. Оливкова, кокосова та мигдальна олії для м’якої шкіри без стягування.
+          </p>
+          <div class="product-meta">
+            <div>
+              <div class="product-price">120 грн</div>
+              <div class="product-weight">100 г</div>
+            </div>
+            <button class="btn-secondary" onclick="prefillProduct('Rose Dream')">
+              Обрати
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card" data-product="Strawberry Milk">
+          <span class="product-tag">Новинка</span>
+          <h3 class="product-name">Strawberry Milk</h3>
+          <p class="product-desc">
+            Солодкий запах полуничного молочного коктейлю. Ідеальне для ранкового душу, дарує відчуття “десерту без калорій”.
+          </p>
+          <div class="product-meta">
+            <div>
+              <div class="product-price">115 грн</div>
+              <div class="product-weight">90 г</div>
+            </div>
+            <button class="btn-secondary" onclick="prefillProduct('Strawberry Milk')">
+              Обрати
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card" data-product="Pink Grapefruit">
+          <span class="product-tag">Для енергії</span>
+          <h3 class="product-name">Pink Grapefruit</h3>
+          <p class="product-desc">
+            Соковитий рожевий грейпфрут із легкими квітковими нотами. Тонізує шкіру та настрій, підходить для щоденного використання.
+          </p>
+          <div class="product-meta">
+            <div>
+              <div class="product-price">110 грн</div>
+              <div class="product-weight">95 г</div>
+            </div>
+            <button class="btn-secondary" onclick="prefillProduct('Pink Grapefruit')">
+              Обрати
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card" data-product="Blush Lavender">
+          <span class="product-tag">Для релаксу</span>
+          <h3 class="product-name">Blush Lavender</h3>
+          <p class="product-desc">
+            Лаванда з трохи ванілі та квіткових нот. Для вечірнього душу й повного перезавантаження після довгого дня.
+          </p>
+          <div class="product-meta">
+            <div>
+              <div class="product-price">125 грн</div>
+              <div class="product-weight">100 г</div>
+            </div>
+            <button class="btn-secondary" onclick="prefillProduct('Blush Lavender')">
+              Обрати
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>Чому наше мило особливе</h2>
+        <p>Ми робимо маленькі партії, щоб кожен шматочок був свіжим, ароматним і красивим.</p>
+      </div>
+
+      <div class="about">
+        <div>
+          <ul class="about-list">
+            <li>Ручне варіння в маленьких батчах — без промислових жирів та агресивних ПАР.</li>
+            <li>Тільки рослинні олії (оливкова, кокосова, ши, мигдальна) та безпечні ароматизатори.</li>
+            <li>Кожен шматочок унікальний — легкі переходи кольору, мармурові візерунки, ніжні відтінки рожевого.</li>
+            <li>Підходить для щоденного використання для нормальної та сухої шкіри.</li>
+            <li>Мило можна замовити як готовий подарунковий набір або окремі шматочки.</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <strong>Подарункове пакування</strong>
+          <p>
+            За бажанням ми загортаємо мило у подарунковий крафт із рожевими акцентами,
+            додаємо стікер та маленьку листівку. Ідеально, якщо ви замовляєте
+            набір “для неї”, “подружкам” або як корпоративний подарунок.
+          </p>
+          <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
+            Напишіть у коментарі до замовлення, якщо потрібне пакування — ми запропонуємо кілька варіантів.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order -->
+  <section id="order">
+    <div class="container">
+      <div class="section-title">
+        <h2>Оформити замовлення</h2>
+        <p>Заповніть форму — ми напишемо вам у месенджер для підтвердження та уточнення деталей.</p>
+      </div>
+
+      <div class="order-wrapper">
+        <form id="order-form" onsubmit="handleOrderSubmit(event)">
+          <div class="order-grid">
+            <div>
+              <div class="form-group">
+                <label for="name">Ваше ім’я</label>
+                <input type="text" id="name" name="name" placeholder="Наприклад, Марія" required>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Телефон / Telegram</label>
+                <input type="text" id="phone" name="phone" placeholder="+380..." required>
+              </div>
+
+              <div class="form-group">
+                <label for="product">Оберіть мило</label>
+                <select id="product" name="product" required>
+                  <option value="">Обрати варіант</option>
+                  <option>Rose Dream</option>
+                  <option>Strawberry Milk</option>
+                  <option>Pink Grapefruit</option>
+                  <option>Blush Lavender</option>
+                  <option>Набір / Я напишу в коментарі</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="quantity">Кількість шматочків</label>
+                <input type="number" id="quantity" name="quantity" min="1" value="2" required>
+              </div>
+
+              <div class="form-group">
+                <label for="comment">Коментар до замовлення</label>
+                <textarea id="comment" name="comment" placeholder="Напишіть, які аромати любите, чи потрібне пакування, місто/НП тощо"></textarea>
+              </div>
+
+              <p class="order-note">
+                Поки що форма працює в демо-режимі: замовлення не відправляється на сервер, а лише показується в спливаючому вікні.
+                Пізніше доєднаємо Telegram-бота або бекенд.
+              </p>
+            </div>
+
+            <div>
+              <div class="order-summary">
+                <h3>Коротко про замовлення</h3>
+                <ul>
+                  <li>Мінімальне замовлення: від 2-х шматочків.</li>
+                  <li>Доставка: “Нова пошта” по Україні.</li>
+                  <li>Оплата: поки що готівкою / на картку (без онлайн-оплати).</li>
+                </ul>
+                <div class="order-badge">
+                  🫧 У майбутньому — оплата Google Pay прямо на сайті.
+                </div>
+
+                <div class="order-actions">
+                  <button type="submit" class="btn-primary">
+                    Надіслати замовлення (демо)
+                  </button>
+                  <button type="button" class="btn-secondary" onclick="scrollToSection('contacts')">
+                    Хочу спочатку написати вам
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts">
+    <div class="container">
+      <div class="section-title">
+        <h2>Контакти</h2>
+        <p>Якщо маєте питання — напишіть нам у зручний месенджер.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <div class="contact-title">Месенджери</div>
+          <div class="contact-line">Telegram: <strong>@pinksoap_shop</strong></div>
+          <div class="contact-line">Viber: <strong>+380&nbsp;ХХ&nbsp;ХХХ&nbsp;ХХ&nbsp;ХХ</strong></div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-title">Соцмережі</div>
+          <div class="contact-line">Instagram: <strong>@pinksoap.ua</strong></div>
+          <div class="contact-line">Facebook: <strong>Pink Soap Studio</strong></div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-title">Email</div>
+          <div class="contact-line">Пошта для замовлень:</div>
+          <div class="contact-line"><strong>hello@pinksoap.example</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Pink Soap · Ніжне мило ручної роботи · Демонстраційний сайт без реальної оплати
+  </div>
+</footer>
+
+<script>
+  // плавний скрол
+  function scrollToSection(id) {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // автопідстановка товару з картки в форму
+  function prefillProduct(name) {
+    const select = document.getElementById('product');
+    if (!select) return;
+    for (const option of select.options) {
+      if (option.text === name) {
+        select.value = option.value;
+        break;
+      }
+    }
+    scrollToSection('order');
+  }
+
+  // "фейкове" відправлення форми без бекенду
+  function handleOrderSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const data = {
+      name: form.name.value.trim(),
+      phone: form.phone.value.trim(),
+      product: form.product.value,
+      quantity: form.quantity.value,
+      comment: form.comment.value.trim(),
+    };
+
+    const message =
+      `ДЕМОНСТРАЦІЯ ЗАМОВЛЕННЯ:\n\n` +
+      `Ім’я: ${data.name}\n` +
+      `Телефон / Telegram: ${data.phone}\n` +
+      `Товар: ${data.product}\n` +
+      `Кількість: ${data.quantity}\n` +
+      `Коментар: ${data.comment || '—'}\n\n` +
+      `У реальному проєкті тут ми відправимо ці дані на сервер або в Telegram-бот.`;
+
+    alert(message);
+    console.log("Order data (demo):", data);
+  }
+
+  // поточний рік у футері
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
